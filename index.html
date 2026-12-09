@@ -1,0 +1,56 @@
+<!doctype>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>Artist Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="menuButton" aria-label="Menu">☰</button>
+      <div class="brand"><span class="brand-mark">A</span><strong>Artist Studio</strong></div>
+      <button class="icon-button" id="undoTop" aria-label="Undo">↶</button>
+      <button class="icon-button" id="redoTop" aria-label="Redo">↷</button>
+      <button class="icon-button export-button" id="exportButton" aria-label="Export PNG">⇩</button>
+    </header>
+
+    <section class="workspace" id="workspace">
+      <canvas id="drawingCanvas" aria-label="Drawing canvas"></canvas>
+    </section>
+
+    <aside class="tool-dock" id="toolDock" aria-label="Drawing tools">
+      <button class="tool active" data-tool="pencil" title="Pencil"><span>✎</span><small>Pencil</small></button>
+      <button class="tool" data-tool="pen" title="Pen"><span>✒</span><small>Pen</small></button>
+      <button class="tool" data-tool="soft" title="Soft brush"><span>◉</span><small>Soft</small></button>
+      <button class="tool" data-tool="hard" title="Hard brush"><span>●</span><small>Hard</small></button>
+      <button class="tool" data-tool="air" title="Airbrush"><span>◌</span><small>Air</small></button>
+      <button class="tool" data-tool="eraser" title="Eraser"><span>◇</span><small>Eraser</small></button>
+    </aside>
+
+    <section class="control-panel" id="controlPanel">
+      <button class="panel-handle" id="panelHandle" aria-label="Toggle controls"></button>
+      <div class="control-row">
+        <label class="control-label" for="sizeSlider">Size <output id="sizeOutput">12</output></label>
+        <input id="sizeSlider" type="range" min="1" max="100" value="12" />
+      </div>
+      <div class="control-row">
+        <label class="control-label" for="opacitySlider">Opacity <output id="opacityOutput">100%</output></label>
+        <input id="opacitySlider" type="range" min="1" max="100" value="100" />
+      </div>
+      <div class="color-row">
+        <label class="color-swatch" title="Choose color">
+          <input id="colorPicker" type="color" value="#7c5cff" />
+          <span id="colorPreview"></span>
+        </label>
+        <input id="hexInput" class="hex-input" maxlength="7" value="#7C5CFF" aria-label="HEX color" />
+        <button class="compact-button" id="clearButton">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
