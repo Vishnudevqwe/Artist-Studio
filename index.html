@@ -15,17 +15,16 @@
       <div class="top-actions">
         <button class="button-icon" id="undoButton" aria-label="Undo" title="Undo">↶</button>
         <button class="button-icon" id="redoButton" aria-label="Redo" title="Redo">↷</button>
+        <button class="button-icon" id="exportButton" aria-label="Export PNG" title="Export PNG">⇩</button>
         <button class="button-icon" id="clearButton" aria-label="Clear canvas" title="Clear canvas">⌫</button>
       </div>
     </header>
-
     <section class="workspace" id="workspace" aria-label="Drawing workspace">
       <canvas id="viewCanvas" aria-label="Drawing canvas"></canvas>
       <img id="referenceImage" alt="Reference image" draggable="false" hidden />
       <button id="referenceResize" class="reference-resize" aria-label="Resize reference image" hidden>⤢</button>
       <div class="zoom-indicator" id="zoomIndicator">100%</div>
     </section>
-
     <section class="tool-shelf" aria-label="Drawing tools">
       <div class="tool-row">
         <button class="tool-button selected" id="brushButton" aria-label="Brush options"><span>✎</span><small>Brush</small></button>
@@ -33,61 +32,26 @@
         <button class="tool-button" id="fillButton" aria-label="Paint bucket"><span>▨</span><small>Fill</small></button>
         <button class="tool-button" id="referenceButton" aria-label="Add reference image"><span>▧</span><small>Reference</small></button>
         <button class="tool-button" id="eyedropperButton" aria-label="Eyedropper"><span>⌾</span><small>Picker</small></button>
-        <button class="tool-button" id="layersButton" aria-label="Layers"><span>▤</span><small>Layers</small></button>
+        <button class="tool-button" id="paletteButton" aria-label="Color palette"><span class="current-color" id="currentColor"></span><small>Color</small></button>
       </div>
       <div class="tool-row secondary-row">
+        <button class="tool-button" id="undoButtonBottom" aria-label="Undo" onclick="document.getElementById('undoButton').click()"><span>↶</span><small>Undo</small></button>
+        <button class="tool-button" id="redoButtonBottom" aria-label="Redo" onclick="document.getElementById('redoButton').click()"><span>↷</span><small>Redo</small></button>
+        <button class="tool-button" id="clearButtonBottom" aria-label="Clear" onclick="document.getElementById('clearButton').click()"><span>⌫</span><small>Clear</small></button>
+        <button class="tool-button" id="layersButton" aria-label="Layers"><span>▤</span><small>Layers</small></button>
         <button class="tool-button" id="sizeButton" aria-label="Brush size"><span>↔</span><small>Size</small></button>
-        <button class="tool-button color-tool" id="paletteButton" aria-label="Color palette"><span class="current-color" id="currentColor"></span><small>Color</small></button>
-        <button class="tool-button" id="gridButton" aria-label="Canvas grid"><span>▦</span><small>Grid</small></button>
         <button class="tool-button" id="fitButton" aria-label="Fit canvas"><span>⤢</span><small>Fit</small></button>
-        <span class="shelf-spacer"></span>
-        <span class="hint">2 fingers to move · pinch to zoom</span>
       </div>
     </section>
-
-    <section class="popup" id="brushPanel" aria-label="Brush selection" hidden>
-      <div class="popup-heading"><strong>Brush</strong><button class="close-button" data-close>×</button></div>
-      <div class="option-grid" id="brushOptions"></div>
-    </section>
-    <section class="popup" id="eraserPanel" aria-label="Eraser selection" hidden>
-      <div class="popup-heading"><strong>Eraser</strong><button class="close-button" data-close>×</button></div>
-      <div class="option-grid" id="eraserOptions"></div>
-    </section>
-    <section class="popup compact-popup" id="sizePanel" aria-label="Brush settings" hidden>
-      <div class="popup-heading"><strong>Brush settings</strong><button class="close-button" data-close>×</button></div>
-      <div class="size-adjust"><button id="sizeMinus" class="stepper">−</button><input id="sizeNumber" type="number" min="1" max="1000" value="12" aria-label="Brush size in pixels" /><span>px</span><button id="sizePlus" class="stepper">+</button></div>
-      <input id="sizeSlider" type="range" min="1" max="300" value="12" aria-label="Brush size slider" />
-      <label class="field-label">Opacity <output id="opacityOutput">100%</output></label>
-      <input id="opacitySlider" type="range" min="1" max="100" value="100" aria-label="Brush opacity" />
-    </section>
-    <section class="popup color-panel" id="colorPanel" aria-label="Color picker" hidden>
-      <div class="popup-heading"><strong>Color</strong><button class="close-button" data-close>×</button></div>
-      <div class="picker-layout"><div class="hue-ring" id="hueRing"><div class="sv-square" id="svSquare"><span class="sv-knob" id="svKnob"></span></div><div class="hue-knob" id="hueKnob"></div></div></div>
-      <div class="color-values"><span class="preview-chip" id="previewChip"></span><input id="hexInput" value="#28C9E8" maxlength="7" aria-label="HEX color"/><div class="rgb-inputs"><input id="redInput" type="number" min="0" max="255" aria-label="Red"/><input id="greenInput" type="number" min="0" max="255" aria-label="Green"/><input id="blueInput" type="number" min="0" max="255" aria-label="Blue"/></div></div>
-      <div class="recent-label">Recent</div><div class="recent-colors" id="recentColors"></div>
-    </section>
-    <section class="popup compact-popup" id="fillPanel" aria-label="Fill settings" hidden>
-      <div class="popup-heading"><strong>Paint bucket</strong><button class="close-button" data-close>×</button></div>
-      <label class="field-label">Tolerance <output id="toleranceOutput">24</output></label><input id="toleranceSlider" type="range" min="0" max="100" value="24" />
-      <p class="panel-note">Tap an enclosed area to fill it.</p>
-    </section>
-    <section class="popup layers-panel" id="layersPanel" aria-label="Layers" hidden>
-      <div class="popup-heading"><strong>Layers</strong><button class="add-layer" id="addLayer">＋ Add</button><button class="close-button" data-close>×</button></div>
-      <div id="layerList" class="layer-list"></div>
-    </section>
-    <section class="popup compact-popup reference-panel" id="referencePanel" aria-label="Reference image controls" hidden>
-      <div class="popup-heading"><strong>Reference</strong><button class="close-button" data-close>×</button></div>
-      <div class="reference-actions"><button id="toggleReference">Hide image</button><button id="removeReference" class="danger">Remove</button></div>
-      <small>Drag image to move · drag corner to resize</small>
-    </section>
-    <section class="popup compact-popup grid-panel" id="gridPanel" aria-label="Grid settings" hidden>
-      <div class="popup-heading"><strong>Canvas grid</strong><button class="close-button" data-close>×</button></div>
-      <label class="toggle-line"><input id="gridToggle" type="checkbox"/> Show grid</label>
-      <label class="field-label">Spacing <output id="gridSpacingOutput">32 px</output></label><input id="gridSpacing" type="range" min="8" max="160" value="32" />
-    </section>
-
-    <input id="imageUpload" type="file" accept="image/*" hidden />
-    <div class="toast" id="toast" role="status"></div>
+    <section class="popup" id="brushPanel" aria-label="Brush selection" hidden><div class="popup-heading"><strong>Brush</strong><button class="close-button" data-close>×</button></div><div class="option-grid" id="brushOptions"></div></section>
+    <section class="popup" id="eraserPanel" aria-label="Eraser selection" hidden><div class="popup-heading"><strong>Eraser</strong><button class="close-button" data-close>×</button></div><div class="option-grid" id="eraserOptions"></div></section>
+    <section class="popup compact-popup" id="sizePanel" aria-label="Brush settings" hidden><div class="popup-heading"><strong>Brush settings</strong><button class="close-button" data-close>×</button></div><div class="size-adjust"><button id="sizeMinus" class="stepper">−</button><input id="sizeNumber" type="number" min="1" max="1000" value="12" aria-label="Brush size in pixels"/><span>px</span><button id="sizePlus" class="stepper">+</button></div><input id="sizeSlider" type="range" min="1" max="300" value="12" aria-label="Brush size slider"/><label class="field-label">Opacity <output id="opacityOutput">100%</output></label><input id="opacitySlider" type="range" min="1" max="100" value="100" aria-label="Brush opacity"/></section>
+    <section class="popup color-panel" id="colorPanel" aria-label="Color picker" hidden><div class="popup-heading"><strong>Color</strong><button class="close-button" data-close>×</button></div><div class="picker-layout"><div class="hue-ring" id="hueRing"><div class="sv-square" id="svSquare"><span class="sv-knob" id="svKnob"></span></div><div class="hue-knob" id="hueKnob"></div></div></div><div class="color-values"><span class="preview-chip" id="previewChip"></span><span class="preview-chip" id="previousChip" title="Previous color"></span><input id="hexInput" value="#28C9E8" maxlength="7" aria-label="HEX color"/><div class="rgb-inputs"><input id="redInput" type="number" min="0" max="255" aria-label="Red"/><input id="greenInput" type="number" min="0" max="255" aria-label="Green"/><input id="blueInput" type="number" min="0" max="255" aria-label="Blue"/></div></div><div class="recent-label">Recent</div><div class="recent-colors" id="recentColors"></div></section>
+    <section class="popup compact-popup" id="fillPanel" aria-label="Fill settings" hidden><div class="popup-heading"><strong>Paint bucket</strong><button class="close-button" data-close>×</button></div><label class="field-label">Tolerance <output id="toleranceOutput">24</output></label><input id="toleranceSlider" type="range" min="0" max="100" value="24"/><p class="panel-note">Tap an enclosed area to fill it.</p></section>
+    <section class="popup layers-panel" id="layersPanel" aria-label="Layers" hidden><div class="popup-heading"><strong>Layers</strong><button class="add-layer" id="addLayer">＋ Add</button><button class="close-button" data-close>×</button></div><div id="layerList" class="layer-list"></div></section>
+    <section class="popup compact-popup reference-panel" id="referencePanel" aria-label="Reference image controls" hidden><div class="popup-heading"><strong>Reference</strong><button class="close-button" data-close>×</button></div><div class="reference-actions"><button id="toggleReference">Hide image</button><button id="removeReference" class="danger">Remove</button></div><small>Drag image to move · drag corner to resize</small></section>
+    <section class="popup compact-popup grid-panel" id="gridPanel" aria-label="Grid settings" hidden><div class="popup-heading"><strong>Canvas grid</strong><button class="close-button" data-close>×</button></div><label class="toggle-line"><input id="gridToggle" type="checkbox"/> Show grid</label><label class="field-label">Spacing <output id="gridSpacingOutput">32 px</output></label><input id="gridSpacing" type="range" min="8" max="160" value="32"/></section>
+    <input id="imageUpload" type="file" accept="image/*" hidden/><div class="toast" id="toast" role="status"></div>
   </main>
   <script src="app.js"></script>
 </body>
