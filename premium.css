@@ -1,4 +1,16 @@
 /* Smaller, restrained premium details. */
+#viewCanvas{z-index:2}
+.reference-image{z-index:1;outline:1px solid rgba(32,161,188,.7);border:0;image-rendering:auto;will-change:transform}
+.reference-actions{gap:6px}
+.reference-actions button{min-width:0;padding:7px 6px}
+.reference-actions button.active{border-color:var(--cyan);background:#14343c;color:#a5f2fa}
+.picker-layout{display:grid;justify-items:center;gap:8px;padding:2px 0 10px}
+.picker-axis-label{width:min(280px,calc(100vw - 60px));font-size:10px;color:#91a1ac}
+.hue-ring{display:none}
+.sv-square{position:relative;inset:auto;z-index:auto;width:min(280px,calc(100vw - 60px));aspect-ratio:1;border-radius:8px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(190,100%,50%);touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 1px #ffffff42}
+.sv-knob{width:17px;height:17px}
+.hue-control{display:flex;align-items:center;gap:9px;width:min(280px,calc(100vw - 60px));color:#aab9c1;font-size:11px}
+.hue-control input{flex:1}
 :root{--accent:#51d5e8;--shadow-deep:0 14px 36px rgba(0,0,0,.4)}
 .topbar,.tool-shelf{backdrop-filter:blur(14px)}
 .top-button,.tool-button,.close-button,.stepper,.option-button{transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease,box-shadow .15s ease}
