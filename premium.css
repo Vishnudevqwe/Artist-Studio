@@ -82,3 +82,98 @@
 .top-button,.tool-button{touch-action:manipulation}
 @media(max-width:420px){:root{--workspace-size:min(calc(100vw - 16px),calc(100dvh - 280px))}.topbar{gap:7px;padding:0 8px}.app-title{font-size:15px}.tool-button{border-width:2px;border-radius:20px}.tool-row{gap:7px}.secondary-row{margin-top:12px}.workspace{margin-bottom:20px}.popup{top:calc(68px + var(--workspace-size));max-height:calc(100dvh - 210px)}}
 @media(orientation:landscape) and (max-height:500px){.app{flex-direction:row;align-items:flex-start}.topbar{flex:0 0 48px;width:48px;height:100dvh;flex-direction:column;padding:8px 5px}.app-title{display:none}.topbar .layer-status{display:none}.topbar .zoom-readout{writing-mode:vertical-rl}.workspace{width:min(calc(100vw - 230px),70dvh);height:min(calc(100vw - 230px),70dvh);margin:14px}.tool-shelf{width:160px;padding:10px 5px}.tool-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool-button{width:60px;height:60px}.secondary-row{margin-top:8px}.popup{top:52px;left:auto;right:8px;transform:none;max-height:80dvh}}
+
+/* Full-screen mobile drawing surface and compact floating tool dock. */
+.tool-shelf{position:absolute;inset:auto 0 0;z-index:11;width:100%;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#101321f2,#090b14);border-top:1px solid #343850;border-radius:20px 20px 0 0}
+.dock-primary,.dock-secondary{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,760px);margin:0 auto}
+.dock-primary{min-height:70px;padding:0 5px 8px}
+.dock-primary>.tool-button:not(.color-wheel-button){flex:0 0 58px;width:58px;height:58px;max-width:58px;min-width:0;border:2px solid #373b55;border-radius:50%;background:#101321;color:#dfe3ff;box-shadow:none}
+.dock-primary>.tool-button:not(.color-wheel-button) svg{width:60%;height:60%;color:#aab8ff}
+.dock-primary>.tool-button.selected{border-color:#41d7ff;background:#111b2b;color:#4cd9ff;box-shadow:0 0 0 2px #4bdcff2b}
+.color-wheel-button.tool-button{flex:0 0 72px;width:72px;height:72px;max-width:72px;border:0;border-radius:50%}
+.dock-secondary{min-height:56px;padding-top:5px;border-top:1px solid #292d40}
+.dock-secondary>.tool-button{flex:0 0 48px;width:48px;height:48px;max-width:none;min-width:0;border:2px solid #30344d;border-radius:50%;background:#101321;color:#e4e6f4}
+.dock-secondary>.tool-button svg{width:26px;height:26px;color:#b9c3ff}
+.dock-size{display:flex;align-items:center;gap:5px;flex:1;min-width:180px;max-width:380px;height:47px;padding:3px 7px;border:2px solid #343850;border-radius:26px;background:#101321}
+.dock-stepper.stepper{flex:0 0 30px;width:30px;height:34px;border:0;border-radius:50%;background:transparent;color:#f2f3ff;font-size:24px;line-height:1}
+.dock-size input[type=range]{flex:1;min-width:24px;height:26px;margin:0}
+.dock-size output{flex:none;min-width:27px;color:#cbd2ff;font-size:9px;text-align:center}
+.size-settings{flex:none;width:20px;height:30px;padding:0;border:0;background:transparent;color:#858ba7;font-size:13px}
+@media(max-width:700px){
+  .app{display:block;min-height:0;padding:0;background:#090c15}
+  .topbar{position:absolute;inset:0 0 auto;height:58px;z-index:10;display:flex;gap:8px;padding:8px 10px;background:linear-gradient(#0b0d17ed,#0b0d17d9);border-bottom:1px solid #6f76902b}
+  .top-button{flex:none;width:38px;height:38px;border:1px solid #3c405a;border-radius:50%;background:#101321e8;color:#f2f4ff}
+  .top-button svg,.zoom-pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .zoom-pill{height:40px;display:flex;align-items:center;gap:8px;padding:0 13px;border:1px solid #444963;border-radius:24px;background:#101321ed;color:#f4f4ff;font-size:15px;font-weight:600;box-shadow:0 2px 8px #0005}
+  .zoom-pill svg{width:19px;height:19px}
+  .topbar .top-spacer{display:block;flex:1}
+  .topbar .layer-status{display:none}
+  #moreButton{font-size:20px;letter-spacing:1px}
+  .workspace{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;background:#f7f6ff;box-shadow:none}
+  #viewCanvas{z-index:2}
+  .canvas-badge{display:none}
+  .tool-shelf{position:absolute;inset:auto 0 0;z-index:11;width:100%;height:auto;padding:8px 10px calc(11px + env(safe-area-inset-bottom));background:linear-gradient(#101321f2,#090b14);border-top:1px solid #343850;border-radius:20px 20px 0 0;backdrop-filter:blur(16px)}
+  .dock-primary{display:flex;align-items:center;justify-content:space-between;gap:clamp(4px,2vw,12px);min-height:68px;padding:0 4px 8px}
+  .dock-primary .tool-button:not(.color-wheel-button){flex:1 1 0;width:auto;height:56px;max-width:70px;min-width:0;border:2px solid #373b55;border-radius:50%;background:#101321;color:#dfe3ff;box-shadow:none}
+  .dock-primary .tool-button:not(.color-wheel-button) svg{width:60%;height:60%;stroke-width:2.1;color:#aab8ff}
+  .dock-primary .tool-button.selected{border-color:#41d7ff;background:#111b2b;color:#4cd9ff;box-shadow:0 0 0 2px #4cd9ff2b,0 0 14px #2dd8ff56}
+  .dock-primary .tool-button.selected svg{color:#4cd9ff}
+  .color-wheel-button.tool-button{flex:0 0 72px;width:72px;height:72px;max-width:72px;min-width:72px;padding:4px;border:0;border-radius:50%;background:transparent}
+  .current-color{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;border:0;border-radius:50%;background:conic-gradient(#ff312d,#ffe400,#54ec39,#00d7db,#1768ff,#bd18e7,#ff312d)!important;box-shadow:none}
+  .current-color::after{position:absolute;inset:10px;content:"";border-radius:50%;background:#101321;border:1px solid #171927}
+  .wheel-sv{position:absolute;z-index:1;left:50%;top:50%;width:43px;height:43px;transform:translate(-50%,-50%);border-radius:2px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),var(--active-color,#28c9e8);box-shadow:0 1px 5px #0009}
+  .dock-secondary{display:flex;align-items:center;gap:clamp(4px,1.8vw,10px);min-height:54px;padding-top:5px;border-top:1px solid #292d40}
+  .dock-secondary>.tool-button{flex:0 0 48px;width:48px;height:48px;min-width:0;max-width:none;border:2px solid #30344d;border-radius:50%;background:#101321;color:#e4e6f4}
+  .dock-secondary>.tool-button svg{width:26px;height:26px;stroke-width:2.3;color:#b9c3ff}
+  .dock-secondary>.tool-button:disabled{opacity:.38}
+  .dock-size{display:flex;align-items:center;gap:5px;flex:1;min-width:100px;height:47px;padding:3px 7px;border:2px solid #343850;border-radius:26px;background:#101321}
+  .dock-stepper.stepper{flex:0 0 30px;width:30px;height:34px;border:0;border-radius:50%;background:transparent;color:#f2f3ff;font-size:24px;line-height:1}
+  .dock-size input[type=range]{flex:1;min-width:24px;height:26px;margin:0;accent-color:#688dff}
+  .dock-size output{flex:none;min-width:27px;color:#cbd2ff;font-size:9px;text-align:center}
+  .dock-size output{cursor:pointer}
+  .size-settings{display:none}
+  .popup{z-index:14;top:auto;bottom:calc(145px + env(safe-area-inset-bottom));left:50%;width:min(360px,calc(100vw - 20px));max-height:calc(100dvh - 185px);transform:translateX(-50%);padding:11px;background:rgba(13,16,29,.95);border:1px solid #353a56;border-radius:17px;box-shadow:0 12px 34px #0009}
+  .brush-panel,.eraser-panel{position:fixed;top:auto;bottom:calc(150px + env(safe-area-inset-bottom));width:calc(50vw - 8px);height:174px;max-height:calc(100dvh - 170px);padding:8px;border-color:#424761;border-radius:15px;background:rgba(13,16,29,.95);animation:tool-panel-in .16s ease-out both}
+  .brush-panel{left:5px;transform:none}
+  .eraser-panel{left:auto;right:5px;transform:none}
+  .popup-heading{gap:7px;min-height:22px;margin-bottom:7px}
+  .popup-heading strong{font-size:13px;color:#f0f1fa}
+  .popup-heading>svg{flex:none;width:19px;height:19px;fill:none;stroke:#e6e9ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .close-button{flex:none;width:24px;height:24px;border-radius:50%;background:transparent;color:#9298b2;font-size:21px}
+  .option-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-height:120px;overflow-y:auto;overscroll-behavior:contain}
+  .option-button{min-width:0;min-height:52px;height:55px;gap:2px;padding:3px 1px;border:1px solid #30354e;border-radius:11px;background:#111525;color:#e7e8f4}
+  .option-button .tool-swatch{display:grid;place-items:center;width:34px;height:32px;color:#e6e9ff}
+  .tool-swatch svg{width:32px;height:32px;overflow:visible;fill:#dce1f6;stroke:#f5f6ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #a8b2ff55)}
+  .brush-swatch svg{fill:#dfe5ff;stroke:#f5f5ff}
+  .brush-swatch.swatch-2 svg,.brush-swatch.swatch-6 svg,.brush-swatch.swatch-7 svg{filter:blur(1px) drop-shadow(0 0 3px #dce5ff)}
+  .brush-swatch.swatch-3 svg{fill:#fafbff;stroke:#fff}
+  .brush-swatch.swatch-8 svg,.brush-swatch.swatch-11 svg{stroke-dasharray:1.4 1}
+  .eraser-swatch svg{fill:#cfd4e7;stroke:#f1f3ff}
+  .option-button small{max-width:100%;overflow:hidden;color:#e7e8f5;font-size:8px;line-height:10px;text-overflow:ellipsis;white-space:nowrap}
+  .option-button.active{border:2px solid #4bdcff;background:#141e31;color:#f5fdff;box-shadow:0 0 9px #43d5ff82}
+  .option-button.active small{color:#6be4ff}
+  .option-button:disabled{opacity:.45}
+  .size-adjust{margin:4px 0 8px}
+  .size-adjust input{width:100%;height:34px}
+  .more-panel{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;width:min(380px,calc(100vw - 20px));max-height:calc(100dvh - 70px);border-radius:18px;transform:translateX(-50%)}
+  .more-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .more-grid button{min-height:43px;padding:5px}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media(min-width:701px){
+  .brush-panel,.eraser-panel{top:auto;bottom:145px;width:min(340px,calc(50vw - 18px));max-height:340px;transform:none;animation:tool-panel-in .16s ease-out both}
+  .brush-panel{left:calc(50% - 350px)}
+  .eraser-panel{left:calc(50% + 10px)}
+}
+@keyframes tool-panel-in{from{opacity:0}to{opacity:1}}
+@media(max-width:360px){
+  .dock-primary .tool-button:not(.color-wheel-button){height:48px}
+  .color-wheel-button.tool-button{flex-basis:60px;width:60px;height:60px;min-width:60px}
+  .wheel-sv{width:35px;height:35px}
+  .dock-secondary>.tool-button{flex-basis:42px;width:42px;height:42px}
+  .dock-size{gap:2px;padding:3px}
+  .dock-stepper.stepper{flex-basis:25px;width:25px}
+  .brush-panel,.eraser-panel{width:calc(50vw - 6px);padding:6px}
+  .option-grid{gap:3px}
+  .option-button{height:50px;min-height:48px}
+}
